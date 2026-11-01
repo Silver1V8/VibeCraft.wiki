@@ -34,6 +34,19 @@ risposte al provider. Non è un gate: costa chiamate LLM e i numeri vanno letti.
 
 **I numeri di un gate restano quelli del giorno in cui sono stati misurati.**
 
+## Strumenti senza ancora una misura
+
+Tre strumenti del 31 ottobre 2026, rivisti il 1° novembre. Implementati e testati su fixture;
+nessuno ha ancora prodotto un numero.
+
+| Strumento | Cosa fa | Stato |
+|---|---|---|
+| [link audit](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/LINK_AUDIT.md) | campione stratificato degli archi `IMPLEMENTS`, schede senza punteggi, precisione stretta pesata per strato | precisione **non ancora misurata**: servono annotazioni umane |
+| [rilevamento dei cambi di autorità](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/GOVERNANCE_APPROVAL.md) | confronta base e head di una PR per parsing (`authority`, `classification`, `status`, precedenze, config) | rileva, non approva; enforcement su GitHub **da configurare** |
+| [trasferimento esterno](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/EXTERNAL_TRANSFER.md) | Recall@k e MRR su un corpus di terzi, configurazione congelata | **bloccato**: nessun corpus di terzi autorizzato |
+
+Nessuno cambia ranking, α, soglie di linking o affidabilità.
+
 ## Eval gate
 
 Ogni delta non vuoto, copy-on-write o rebuild, passa dall'eval gate **prima della promozione**

@@ -81,6 +81,6 @@ La [baseline di governance](https://github.com/Silver1V8/VibeCraft/blob/main/tem
 | `00_meta_governance` | regole su come si scrivono e si governano i documenti |
 | `01_architecture_norms` | norme architetturali |
 | `02_specs_normative` | specifiche normative |
-| `03_changes_historical` | modifiche storiche |
+| `03_changes_historical` | modifiche storiche; nel seme c'è solo `fe1-canvas-review.md`, distrattore dei casi avversariali del golden set |
 | `04_knowledge_informative` | conoscenza informativa (metodologie, note) |
 | `05_project_specs` | spec di progetto |

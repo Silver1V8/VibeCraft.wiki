@@ -82,3 +82,9 @@ Dettagli: [Intake & Import](https://github.com/Silver1V8/VibeCraft/blob/main/rag
 Semantic Map e Impact Ripple vanno dalla norma all'endpoint del backend fino alla pagina del
 frontend che lo chiama. Lavorano sul codice indicizzato: in un clone pubblico `templates/code/`
 contiene solo segnaposto, quindi restano spente finché non importi codice nel progetto.
+
+Impact Ripple mostra un **impatto potenziale**: ogni anello è un passo nel grafo, non un effetto
+accertato. Il tratto di ogni arco dice la sua natura — strutturale (file o parser), curata
+(frontmatter, non una certificazione), inferita (congettura, come gli `IMPLEMENTS` fra codice e
+sezioni) o non specificata (grafo vecchio). Peso e affidabilità sono etichette dell'arco, non
+probabilità calibrate, e un arco strutturale in fondo al percorso non verifica il percorso intero.
