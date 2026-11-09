@@ -13,7 +13,8 @@ Di default tutto gira in locale: i documenti escono dalla macchina solo se nelle
 della console scegli un modello cloud.
 
 > **Le risposte sono ancorate alle fonti, non garantite.** Citazioni e punti aperti restano da
-> verificare.
+> verificare. Quando il contesto non contiene la risposta, `/ask` lo dice invece di inventarla:
+> si è astenuto su 15 delle 17 domande a cui il corpus non risponde (misura del 3 novembre 2026).
 
 ## Il risultato in una riga
 

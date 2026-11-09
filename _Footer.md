@@ -1,1 +1,1 @@
-<sub>Stato documentato: `main`, 30 ottobre 2026. La fonte canonica sono i file del [repository](https://github.com/Silver1V8/VibeCraft): se questa pagina e un file divergono, vale il file. Licenza [Apache-2.0](https://github.com/Silver1V8/VibeCraft/blob/main/LICENSE).</sub>
+<sub>Stato documentato: `main`, 5 novembre 2026. La fonte canonica sono i file del [repository](https://github.com/Silver1V8/VibeCraft): se questa pagina e un file divergono, vale il file. Licenza [Apache-2.0](https://github.com/Silver1V8/VibeCraft/blob/main/LICENSE).</sub>

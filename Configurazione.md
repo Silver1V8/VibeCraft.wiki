@@ -22,7 +22,8 @@ Dal menu **Impostazioni** della console (accanto a Guida), per tutti i progetti:
 - **Tutto in cloud**: Anthropic, un endpoint compatibile OpenAI (OpenAI, Mistral, OpenRouter,
   Groq e simili) oppure **Claude con l'abbonamento**;
 - **Per attività**: provider e modello per ciascuno scopo (drift, canvas, propose, validate,
-  explore, review, ask, judge).
+  explore, review, ask, judge, intake). Lo scopo `intake` è la generazione documenti dell'Intake:
+  senza un override proprio segue il Canvas.
 
 Le chiavi arrivano dal menu o da `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in `rag/.env.local`, che
 hanno la precedenza. Per Claude con l'abbonamento basta il login di Claude Code sulla macchina

@@ -34,18 +34,33 @@ risposte al provider. Non è un gate: costa chiamate LLM e i numeri vanno letti.
 
 **I numeri di un gate restano quelli del giorno in cui sono stati misurati.**
 
-## Strumenti senza ancora una misura
+## Quando /ask deve astenersi
 
-Tre strumenti del 31 ottobre 2026, rivisti il 1° novembre. Implementati e testati su fixture;
-nessuno ha ancora prodotto un numero.
+3 novembre 2026, 83 domande sul progetto `legacy` (66 con risposta nel corpus, 17 senza): il
+modello si astiene su **15 delle 17** senza risposta e su **1 delle 66** con risposta. Un gate di
+rispondibilità prima del LLM (un cross-encoder locale) è stato misurato in shadow: a zero positivi
+persi non prende nessun negativo, con latenza p95 di 19,8 s su CPU. Esito **NO-GO**: il gate resta
+spento e l'astensione del modello regge da sola. Per riprovarci serve un giudice diverso, non una
+soglia diversa. Piano e numeri in [adr/2026-11-03-gate-rispondibilita-plan.md](https://github.com/Silver1V8/VibeCraft/blob/main/rag/adr/2026-11-03-gate-rispondibilita-plan.md).
+
+## Link audit, governance, corpus esterno
+
+Tre strumenti del 31 ottobre 2026, rivisti il 1° e il 5 novembre. Link audit e trasferimento
+esterno hanno una misura; il rilevamento dei cambi di autorità resta «rileva, non approva».
 
 | Strumento | Cosa fa | Stato |
 |---|---|---|
-| [link audit](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/LINK_AUDIT.md) | campione stratificato degli archi `IMPLEMENTS`, schede senza punteggi, precisione stretta pesata per strato | precisione **non ancora misurata**: servono annotazioni umane |
-| [rilevamento dei cambi di autorità](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/GOVERNANCE_APPROVAL.md) | confronta base e head di una PR per parsing (`authority`, `classification`, `status`, precedenze, config) | rileva, non approva; enforcement su GitHub **da configurare** |
-| [trasferimento esterno](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/EXTERNAL_TRANSFER.md) | Recall@k e MRR su un corpus di terzi, configurazione congelata | **bloccato**: nessun corpus di terzi autorizzato |
+| [link audit](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/LINK_AUDIT.md) | campione stratificato degli archi `IMPLEMENTS`, schede senza punteggi, precisione stretta pesata per strato | **misurato** il 5 novembre dopo la doppia annotazione (accordo 10 su 16): precisione sulla popolazione **0,196**, intervallo al 95% largo e accettato. Non è recall né conformità normativa. [Evidenze](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/results/link_audit_2026-11-01/evidence/README.md) |
+| [rilevamento dei cambi di autorità](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/GOVERNANCE_APPROVAL.md) | confronta base e head di una PR per parsing (`authority`, `classification`, `status`, precedenze, config) | rileva, non approva; l'enforcement su GitHub (CODEOWNERS, review obbligatoria) è un residuo accettato finché c'è un solo collaboratore |
+| [trasferimento esterno](https://github.com/Silver1V8/VibeCraft/blob/main/rag/eval/EXTERNAL_TRANSFER.md) | Recall@k e MRR su un corpus di terzi, configurazione congelata | **misurato, non validato** su OWASP ASVS 4.0.3: Recall@5 e @10 **1,0**, MRR **0,883** (set facile) e **0,933** (set difficile), astensione 2 su 2 |
 
 Nessuno cambia ranking, α, soglie di linking o affidabilità.
+
+Lo stesso giorno sono stati chiusi tre esperimenti, tutti senza cambiare la produzione: il
+passaggio correttivo `follow_ref` resta spento ([ADR](https://github.com/Silver1V8/VibeCraft/blob/main/rag/adr/2026-11-05-exp-b-closure.md)), il
+router deterministico di `/ask` è confermato sui casi etichettati, e l'orchestrazione agentica su
+`/ask` e la multimodalità restano **NO-GO** finché mancano evidenze
+([ADR](https://github.com/Silver1V8/VibeCraft/blob/main/rag/adr/2026-11-05-gates-agentic-multimodal.md)).
 
 ## Eval gate
 

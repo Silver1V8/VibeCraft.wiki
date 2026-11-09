@@ -75,6 +75,15 @@ uv run python scripts/docling_models.py
 uv run python scripts/docling_models.py --verifica
 ```
 
+**Genera con LLM** scrive documenti markdown ancorati al Graph RAG del progetto. Dal 3 novembre
+2026 ha uno scopo LLM proprio, **Generazione documenti (Intake)** in Impostazioni → per attività,
+quindi può usare un modello cloud; senza un override segue la scelta del Canvas. Su un progetto mai
+indicizzato genera senza grounding invece di fermarsi.
+
+Le tendine della categoria, in Genera e in Approva, elencano le **cartelle reali di `docs/`**, e
+**Nuova cartella docs/** ne crea una. Un documento approvato in una cartella personalizzata prende
+la classe `METHODOLOGY`, la più prudente: non scavalca mai le fonti normative nel ranking.
+
 Dettagli: [Intake & Import](https://github.com/Silver1V8/VibeCraft/blob/main/rag/docs/intake.md).
 
 ## Mappe
